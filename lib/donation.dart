@@ -232,7 +232,7 @@ class _DonationsScreenState extends State<DonationsScreen> {
                               borderRadius: BorderRadius.circular(28),
                               boxShadow: [
                                 BoxShadow(
-                                  color: Colors.black.withOpacity(0.12),
+                                  color: Colors.black.withValues(alpha: 0.12),
                                   blurRadius: 20,
                                   offset: const Offset(0, 8),
                                 ),
@@ -275,7 +275,7 @@ class _DonationsScreenState extends State<DonationsScreen> {
                                 _buildSectionLabel("Payment Method", isRequired: true),
                                 const SizedBox(height: 6),
                                 DropdownButtonFormField<String>(
-                                  value: paymentMethod,
+                                  initialValue: paymentMethod,
                                   menuMaxHeight: 200,
                                   itemHeight: 48,
                                   style: const TextStyle(fontSize: 13, color: textDark, fontWeight: FontWeight.w500),
@@ -452,7 +452,7 @@ class _DonationsScreenState extends State<DonationsScreen> {
               width: 44,
               height: 44,
               decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.2),
+                color: Colors.white.withValues(alpha: 0.2),
                 shape: BoxShape.circle,
               ),
               child: const Icon(
@@ -493,7 +493,7 @@ class _DonationsScreenState extends State<DonationsScreen> {
                   "Give cheerfully and support kingdom work",
                   style: TextStyle(
                     fontSize: 11,
-                    color: Colors.white.withOpacity(0.85),
+                    color: Colors.white.withValues(alpha: 0.85),
                   ),
                 ),
               ],
@@ -524,7 +524,7 @@ class _DonationsScreenState extends State<DonationsScreen> {
                   color: isSelected ? purplePrimary : inputBg,
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(
-                    color: isSelected ? purplePrimary : Colors.grey.withOpacity(0.15),
+                    color: isSelected ? purplePrimary : Colors.grey.withValues(alpha: 0.15),
                   ),
                 ),
                 child: Column(
@@ -544,7 +544,7 @@ class _DonationsScreenState extends State<DonationsScreen> {
                       style: TextStyle(
                         fontSize: 10,
                         height: 1.2,
-                        color: isSelected ? Colors.white.withOpacity(0.85) : textGrey,
+                        color: isSelected ? Colors.white.withValues(alpha: 0.85) : textGrey,
                       ),
                     ),
                   ],
@@ -580,10 +580,10 @@ class _DonationsScreenState extends State<DonationsScreen> {
                 width: width,
                 padding: const EdgeInsets.symmetric(vertical: 10),
                 decoration: BoxDecoration(
-                  color: isSelected ? purplePrimary.withOpacity(0.1) : inputBg,
+                  color: isSelected ? purplePrimary.withValues(alpha: 0.1) : inputBg,
                   borderRadius: BorderRadius.circular(14),
                   border: Border.all(
-                    color: isSelected ? purplePrimary : Colors.grey.withOpacity(0.15),
+                    color: isSelected ? purplePrimary : Colors.grey.withValues(alpha: 0.15),
                     width: isSelected ? 1.5 : 1.0,
                   ),
                 ),
@@ -638,7 +638,7 @@ class _DonationsScreenState extends State<DonationsScreen> {
       hintText: hintText,
       hintStyle: TextStyle(
         fontSize: 13,
-        color: textGrey.withOpacity(0.6),
+        color: textGrey.withValues(alpha: 0.6),
       ),
       prefixIcon: Icon(icon, color: purplePrimary, size: 18),
       filled: true,
@@ -650,7 +650,7 @@ class _DonationsScreenState extends State<DonationsScreen> {
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
-        borderSide: BorderSide(color: Colors.grey.withOpacity(0.15)),
+        borderSide: BorderSide(color: Colors.grey.withValues(alpha: 0.15)),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),

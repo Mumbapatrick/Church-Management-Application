@@ -279,7 +279,7 @@ class _EventsPageState extends State<EventsPage> {
             throw Exception('This event no longer exists.');
           }
 
-          final data = snapshot.data() as Map<String, dynamic>? ??
+          final data = snapshot.data() ??
               <String, dynamic>{};
 
           final rawRegistrations = data['registrations'];
@@ -604,7 +604,7 @@ class _EventsPageState extends State<EventsPage> {
                                     child: Text(
                                       '${event.fromDate} • ${event.fromTime}',
                                       style: TextStyle(
-                                        color: Colors.white.withOpacity(0.95),
+                                        color: Colors.white.withValues(alpha: 0.95),
                                         fontSize: 13,
                                         fontWeight: FontWeight.w600,
                                       ),
@@ -803,10 +803,10 @@ class _EventsPageState extends State<EventsPage> {
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 13),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.97),
+        color: Colors.white.withValues(alpha: 0.97),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.12),
+            color: Colors.black.withValues(alpha: 0.12),
             blurRadius: 18,
             offset: const Offset(0, 5),
           ),
@@ -832,7 +832,7 @@ class _EventsPageState extends State<EventsPage> {
                   borderRadius: BorderRadius.circular(14),
                   boxShadow: [
                     BoxShadow(
-                      color: purple.withOpacity(0.23),
+                      color: purple.withValues(alpha: 0.23),
                       blurRadius: 10,
                       offset: const Offset(0, 4),
                     ),
@@ -915,17 +915,17 @@ class _EventsPageState extends State<EventsPage> {
                       decoration: BoxDecoration(
                         color: selected
                             ? Colors.white
-                            : Colors.white.withOpacity(0.16),
+                            : Colors.white.withValues(alpha: 0.16),
                         borderRadius: BorderRadius.circular(30),
                         border: Border.all(
-                          color: Colors.white.withOpacity(
-                            selected ? 0.9 : 0.25,
+                          color: Colors.white.withValues(
+                            alpha: selected ? 0.9 : 0.25,
                           ),
                         ),
                         boxShadow: selected
                             ? [
                           BoxShadow(
-                            color: Colors.black.withOpacity(0.12),
+                            color: Colors.black.withValues(alpha: 0.12),
                             blurRadius: 10,
                             offset: const Offset(0, 4),
                           ),
@@ -1090,7 +1090,7 @@ class _EventsPageState extends State<EventsPage> {
       color: Colors.white,
       borderRadius: BorderRadius.circular(23),
       elevation: 5,
-      shadowColor: Colors.black.withOpacity(0.13),
+      shadowColor: Colors.black.withValues(alpha: 0.13),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: () => _showEventDetails(event),
@@ -1117,7 +1117,7 @@ class _EventsPageState extends State<EventsPage> {
                       width: 145,
                       height: 145,
                       decoration: BoxDecoration(
-                        color: Colors.white.withOpacity(0.08),
+                        color: Colors.white.withValues(alpha: 0.08),
                         shape: BoxShape.circle,
                       ),
                     ),
@@ -1129,7 +1129,7 @@ class _EventsPageState extends State<EventsPage> {
                       width: 100,
                       height: 100,
                       decoration: BoxDecoration(
-                        color: Colors.white.withOpacity(0.06),
+                        color: Colors.white.withValues(alpha: 0.06),
                         shape: BoxShape.circle,
                       ),
                     ),
@@ -1146,7 +1146,7 @@ class _EventsPageState extends State<EventsPage> {
                             borderRadius: BorderRadius.circular(16),
                             boxShadow: [
                               BoxShadow(
-                                color: Colors.black.withOpacity(0.10),
+                                color: Colors.black.withValues(alpha: 0.10),
                                 blurRadius: 10,
                                 offset: const Offset(0, 3),
                               ),
@@ -1188,10 +1188,10 @@ class _EventsPageState extends State<EventsPage> {
                                   vertical: 6,
                                 ),
                                 decoration: BoxDecoration(
-                                  color: Colors.white.withOpacity(0.19),
+                                  color: Colors.white.withValues(alpha: 0.19),
                                   borderRadius: BorderRadius.circular(30),
                                   border: Border.all(
-                                    color: Colors.white.withOpacity(0.2),
+                                    color: Colors.white.withValues(alpha: 0.2),
                                   ),
                                 ),
                                 child: Row(
@@ -1281,7 +1281,7 @@ class _EventsPageState extends State<EventsPage> {
                           width: 38,
                           height: 38,
                           decoration: BoxDecoration(
-                            color: colors.first.withOpacity(0.09),
+                            color: colors.first.withValues(alpha: 0.09),
                             borderRadius: BorderRadius.circular(11),
                           ),
                           child: Icon(
@@ -1359,7 +1359,7 @@ class _EventsPageState extends State<EventsPage> {
                             style: OutlinedButton.styleFrom(
                               foregroundColor: colors.first,
                               side: BorderSide(
-                                color: colors.first.withOpacity(0.4),
+                                color: colors.first.withValues(alpha: 0.4),
                               ),
                               padding: const EdgeInsets.symmetric(
                                 vertical: 12,
@@ -1441,7 +1441,7 @@ class _EventsPageState extends State<EventsPage> {
         margin: const EdgeInsets.all(25),
         padding: const EdgeInsets.all(30),
         decoration: BoxDecoration(
-          color: Colors.white.withOpacity(0.97),
+          color: Colors.white.withValues(alpha: 0.97),
           borderRadius: BorderRadius.circular(24),
         ),
         child: Column(
@@ -1451,7 +1451,7 @@ class _EventsPageState extends State<EventsPage> {
               width: 75,
               height: 75,
               decoration: BoxDecoration(
-                color: purple.withOpacity(0.08),
+                color: purple.withValues(alpha: 0.08),
                 shape: BoxShape.circle,
               ),
               child: const Icon(
@@ -1494,7 +1494,7 @@ class _EventsPageState extends State<EventsPage> {
         margin: const EdgeInsets.all(25),
         padding: const EdgeInsets.all(25),
         decoration: BoxDecoration(
-          color: Colors.white.withOpacity(0.97),
+          color: Colors.white.withValues(alpha: 0.97),
           borderRadius: BorderRadius.circular(22),
         ),
         child: Column(
@@ -1558,7 +1558,7 @@ class _DetailItem extends StatelessWidget {
             width: 43,
             height: 43,
             decoration: BoxDecoration(
-              color: color.withOpacity(0.09),
+              color: color.withValues(alpha: 0.09),
               borderRadius: BorderRadius.circular(12),
             ),
             child: Icon(icon, color: color, size: 20),
@@ -1621,7 +1621,7 @@ class _InfoRow extends StatelessWidget {
           width: 37,
           height: 37,
           decoration: BoxDecoration(
-            color: color.withOpacity(0.09),
+            color: color.withValues(alpha: 0.09),
             borderRadius: BorderRadius.circular(11),
           ),
           child: Icon(icon, color: color, size: 18),
@@ -1687,7 +1687,7 @@ class _TopBarButton extends StatelessWidget {
             color: const Color(0xFFF4ECFA),
             borderRadius: BorderRadius.circular(13),
             border: Border.all(
-              color: purple.withOpacity(0.08),
+              color: purple.withValues(alpha: 0.08),
             ),
           ),
           child: Icon(icon, color: purple, size: 21),

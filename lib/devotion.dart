@@ -155,7 +155,7 @@ class _MessagesScreenState extends State<MessagesScreen> {
         ),
         boxShadow: [
           BoxShadow(
-            color: purple.withOpacity(0.25),
+            color: purple.withValues(alpha: 0.25),
             blurRadius: 18,
             offset: const Offset(0, 6),
           ),
@@ -178,10 +178,10 @@ class _MessagesScreenState extends State<MessagesScreen> {
                     width: 44,
                     height: 44,
                     decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(0.14),
+                      color: Colors.white.withValues(alpha: 0.14),
                       borderRadius: BorderRadius.circular(13),
                       border: Border.all(
-                        color: Colors.white.withOpacity(0.20),
+                        color: Colors.white.withValues(alpha: 0.20),
                       ),
                     ),
                     child: const Icon(
@@ -318,12 +318,12 @@ class _MessagesScreenState extends State<MessagesScreen> {
             color: selected ? null : const Color(0xFFF5F2FA),
             borderRadius: BorderRadius.circular(30),
             border: Border.all(
-              color: selected ? Colors.transparent : purple.withOpacity(0.08),
+              color: selected ? Colors.transparent : purple.withValues(alpha: 0.08),
             ),
             boxShadow: selected
                 ? [
               BoxShadow(
-                color: purple.withOpacity(0.20),
+                color: purple.withValues(alpha: 0.20),
                 blurRadius: 10,
                 offset: const Offset(0, 4),
               ),
@@ -464,13 +464,13 @@ class _MessagesScreenState extends State<MessagesScreen> {
             borderRadius: BorderRadius.circular(24),
             border: Border.all(
               color: msg.isRead
-                  ? purple.withOpacity(0.07)
-                  : purple.withOpacity(0.20),
+                  ? purple.withValues(alpha: 0.07)
+                  : purple.withValues(alpha: 0.20),
               width: msg.isRead ? 1 : 1.2,
             ),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.07),
+                color: Colors.black.withValues(alpha: 0.07),
                 blurRadius: 22,
                 offset: const Offset(0, 9),
               ),
@@ -520,7 +520,7 @@ class _MessagesScreenState extends State<MessagesScreen> {
               width: 135,
               height: 135,
               decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.09),
+                color: Colors.white.withValues(alpha: 0.09),
                 shape: BoxShape.circle,
               ),
             ),
@@ -532,7 +532,7 @@ class _MessagesScreenState extends State<MessagesScreen> {
               width: 95,
               height: 95,
               decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.07),
+                color: Colors.white.withValues(alpha: 0.07),
                 shape: BoxShape.circle,
               ),
             ),
@@ -546,7 +546,7 @@ class _MessagesScreenState extends State<MessagesScreen> {
                   width: 52,
                   height: 52,
                   decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(0.95),
+                    color: Colors.white.withValues(alpha: 0.95),
                     borderRadius: BorderRadius.circular(16),
                   ),
                   child: Icon(
@@ -570,7 +570,7 @@ class _MessagesScreenState extends State<MessagesScreen> {
                                 vertical: 4,
                               ),
                               decoration: BoxDecoration(
-                                color: Colors.white.withOpacity(0.18),
+                                color: Colors.white.withValues(alpha: 0.18),
                                 borderRadius: BorderRadius.circular(20),
                               ),
                               child: Text(
@@ -592,7 +592,7 @@ class _MessagesScreenState extends State<MessagesScreen> {
                                 vertical: 4,
                               ),
                               decoration: BoxDecoration(
-                                color: gold.withOpacity(0.95),
+                                color: gold.withValues(alpha: 0.95),
                                 borderRadius: BorderRadius.circular(20),
                               ),
                               child: const Row(
@@ -662,7 +662,7 @@ class _MessagesScreenState extends State<MessagesScreen> {
                 width: 31,
                 height: 31,
                 decoration: BoxDecoration(
-                  color: purple.withOpacity(0.10),
+                  color: purple.withValues(alpha: 0.10),
                   shape: BoxShape.circle,
                 ),
                 child: const Icon(
@@ -691,7 +691,7 @@ class _MessagesScreenState extends State<MessagesScreen> {
                     vertical: 4,
                   ),
                   decoration: BoxDecoration(
-                    color: purple.withOpacity(0.09),
+                    color: purple.withValues(alpha: 0.09),
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: const Text(
@@ -716,7 +716,7 @@ class _MessagesScreenState extends State<MessagesScreen> {
               color: const Color(0xFFF9F7FC),
               borderRadius: BorderRadius.circular(14),
               border: Border.all(
-                color: purple.withOpacity(0.06),
+                color: purple.withValues(alpha: 0.06),
               ),
             ),
             child: Text(
@@ -763,7 +763,7 @@ class _MessagesScreenState extends State<MessagesScreen> {
                 style: OutlinedButton.styleFrom(
                   foregroundColor: purple,
                   side: BorderSide(
-                    color: purple.withOpacity(0.30),
+                    color: purple.withValues(alpha: 0.30),
                   ),
                   padding: const EdgeInsets.symmetric(
                     horizontal: 11,
@@ -822,7 +822,7 @@ class _MessagesScreenState extends State<MessagesScreen> {
                 borderRadius: BorderRadius.circular(26),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.18),
+                    color: Colors.black.withValues(alpha: 0.18),
                     blurRadius: 30,
                     offset: const Offset(0, 12),
                   ),
@@ -849,7 +849,7 @@ class _MessagesScreenState extends State<MessagesScreen> {
                           width: 48,
                           height: 48,
                           decoration: BoxDecoration(
-                            color: Colors.white.withOpacity(0.95),
+                            color: Colors.white.withValues(alpha: 0.95),
                             borderRadius: BorderRadius.circular(14),
                           ),
                           child: Icon(
@@ -907,7 +907,7 @@ class _MessagesScreenState extends State<MessagesScreen> {
                             children: [
                               CircleAvatar(
                                 radius: 18,
-                                backgroundColor: purple.withOpacity(0.10),
+                                backgroundColor: purple.withValues(alpha: 0.10),
                                 child: const Icon(
                                   Icons.person_rounded,
                                   color: purple,

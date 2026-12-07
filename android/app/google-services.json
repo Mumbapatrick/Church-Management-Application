@@ -14,6 +14,14 @@
       },
       "oauth_client": [
         {
+          "client_id": "563043534193-9m19ebjuj71hgdgalh9u40ihfekbu1am.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.churchmanagement.wordprayer",
+            "certificate_hash": "5a8f10f201775206ec7006eb63917a1f1fb13a6c"
+          }
+        },
+        {
           "client_id": "563043534193-lt4vhuehv8tc3aeipplrf5qolpcabggo.apps.googleusercontent.com",
           "client_type": 3
         }

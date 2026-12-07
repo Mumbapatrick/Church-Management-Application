@@ -237,7 +237,7 @@ class _AdminMembershipRequestsState extends State<AdminMembershipRequests> {
                 width: 44,
                 height: 44,
                 decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.2),
+                  color: Colors.white.withValues(alpha: 0.2),
                   borderRadius: BorderRadius.circular(13),
                 ),
                 child: const Icon(
@@ -311,7 +311,7 @@ class _AdminMembershipRequestsState extends State<AdminMembershipRequests> {
         borderRadius: BorderRadius.circular(24),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.13),
+            color: Colors.black.withValues(alpha: 0.13),
             blurRadius: 22,
             offset: const Offset(0, 9),
           ),
@@ -341,7 +341,7 @@ class _AdminMembershipRequestsState extends State<AdminMembershipRequests> {
                     width: 90,
                     height: 90,
                     decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(0.08),
+                      color: Colors.white.withValues(alpha: 0.08),
                       shape: BoxShape.circle,
                     ),
                   ),
@@ -354,7 +354,7 @@ class _AdminMembershipRequestsState extends State<AdminMembershipRequests> {
                         width: 48,
                         height: 48,
                         decoration: BoxDecoration(
-                          color: Colors.white.withOpacity(0.96),
+                          color: Colors.white.withValues(alpha: 0.96),
                           borderRadius: BorderRadius.circular(14),
                         ),
                         child: Center(
@@ -391,7 +391,7 @@ class _AdminMembershipRequestsState extends State<AdminMembershipRequests> {
                                 vertical: 3,
                               ),
                               decoration: BoxDecoration(
-                                color: Colors.white.withOpacity(0.2),
+                                color: Colors.white.withValues(alpha: 0.2),
                                 borderRadius: BorderRadius.circular(12),
                               ),
                               child: Row(
@@ -456,7 +456,7 @@ class _AdminMembershipRequestsState extends State<AdminMembershipRequests> {
 
                     // Department Dropdown
                     DropdownButtonFormField<String>(
-                      value: selectedDepartments[docId],
+                      initialValue: selectedDepartments[docId],
                       hint: const Text(
                         "Select Department",
                         style: TextStyle(fontSize: 12, color: Colors.black45),
@@ -493,7 +493,7 @@ class _AdminMembershipRequestsState extends State<AdminMembershipRequests> {
 
                     // Role Dropdown
                     DropdownButtonFormField<String>(
-                      value: selectedRoles[docId],
+                      initialValue: selectedRoles[docId],
                       hint: const Text(
                         "Select Role",
                         style: TextStyle(fontSize: 12, color: Colors.black45),
@@ -610,7 +610,7 @@ class _AdminMembershipRequestsState extends State<AdminMembershipRequests> {
         margin: const EdgeInsets.all(25),
         padding: const EdgeInsets.all(30),
         decoration: BoxDecoration(
-          color: Colors.white.withOpacity(0.96),
+          color: Colors.white.withValues(alpha: 0.96),
           borderRadius: BorderRadius.circular(24),
         ),
         child: Column(
@@ -620,7 +620,7 @@ class _AdminMembershipRequestsState extends State<AdminMembershipRequests> {
               width: 72,
               height: 72,
               decoration: BoxDecoration(
-                color: purple.withOpacity(0.08),
+                color: purple.withValues(alpha: 0.08),
                 shape: BoxShape.circle,
               ),
               child: const Icon(
@@ -658,7 +658,7 @@ class _AdminMembershipRequestsState extends State<AdminMembershipRequests> {
         margin: const EdgeInsets.all(25),
         padding: const EdgeInsets.all(25),
         decoration: BoxDecoration(
-          color: Colors.white.withOpacity(0.96),
+          color: Colors.white.withValues(alpha: 0.96),
           borderRadius: BorderRadius.circular(20),
         ),
         child: Column(
@@ -718,7 +718,7 @@ class _InfoRow extends StatelessWidget {
           width: 30,
           height: 30,
           decoration: BoxDecoration(
-            color: color.withOpacity(0.08),
+            color: color.withValues(alpha: 0.08),
             borderRadius: BorderRadius.circular(9),
           ),
           child: Icon(icon, color: color, size: 15),
@@ -775,7 +775,7 @@ class _TopBarButton extends StatelessWidget {
           width: 43,
           height: 43,
           decoration: BoxDecoration(
-            color: Colors.white.withOpacity(0.2),
+            color: Colors.white.withValues(alpha: 0.2),
             borderRadius: BorderRadius.circular(13),
           ),
           child: const Icon(

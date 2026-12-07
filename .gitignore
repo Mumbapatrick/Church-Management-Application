@@ -53,4 +53,5 @@ android/local.properties
 android/build/
 
 # Firebase generated configuration
-.firebase/
+.firebase//local.properties
+/.agents/

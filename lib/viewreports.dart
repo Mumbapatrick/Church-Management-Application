@@ -268,11 +268,11 @@ class _ViewReportsScreenState extends State<ViewReportsScreen> {
 
       decoration: BoxDecoration(
 
-        color: Colors.white.withOpacity(0.96),
+        color: Colors.white.withValues(alpha: 0.96),
 
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.18),
+            color: Colors.black.withValues(alpha: 0.18),
             blurRadius: 20,
             offset: const Offset(0, 6),
           ),
@@ -315,7 +315,7 @@ class _ViewReportsScreenState extends State<ViewReportsScreen> {
                       borderRadius: BorderRadius.circular(13),
 
                       border: Border.all(
-                        color: purple.withOpacity(0.12),
+                        color: purple.withValues(alpha: 0.12),
                       ),
                     ),
 
@@ -350,7 +350,7 @@ class _ViewReportsScreenState extends State<ViewReportsScreen> {
 
                   boxShadow: [
                     BoxShadow(
-                      color: purple.withOpacity(0.3),
+                      color: purple.withValues(alpha: 0.3),
                       blurRadius: 10,
                       offset: const Offset(0, 4),
                     ),
@@ -524,7 +524,7 @@ class _ViewReportsScreenState extends State<ViewReportsScreen> {
 
             decoration: BoxDecoration(
 
-              color: purple.withOpacity(0.08),
+              color: purple.withValues(alpha: 0.08),
 
               borderRadius: BorderRadius.circular(8),
             ),
@@ -825,7 +825,7 @@ class _ViewReportsScreenState extends State<ViewReportsScreen> {
 
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.08),
+            color: Colors.black.withValues(alpha: 0.08),
             blurRadius: 18,
             offset: const Offset(0, 6),
           ),
@@ -851,7 +851,7 @@ class _ViewReportsScreenState extends State<ViewReportsScreen> {
 
                 decoration: BoxDecoration(
 
-                  color: themeColor.withOpacity(0.12),
+                  color: themeColor.withValues(alpha: 0.12),
 
                   borderRadius: BorderRadius.circular(12),
                 ),
@@ -961,7 +961,7 @@ class _ViewReportsScreenState extends State<ViewReportsScreen> {
 
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.08),
+            color: Colors.black.withValues(alpha: 0.08),
             blurRadius: 20,
             offset: const Offset(0, 8),
           ),
@@ -1014,7 +1014,7 @@ class _ViewReportsScreenState extends State<ViewReportsScreen> {
                 ),
               ),
 
-              if (action != null) action,
+              ?action,
             ],
           ),
 

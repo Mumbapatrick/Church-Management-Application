@@ -143,7 +143,7 @@ class _SendMessageScreenState extends State<SendMessageScreen> {
       fillColor: const Color(0xFFF9F8FD),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
-        borderSide: BorderSide(color: purple.withOpacity(0.12)),
+        borderSide: BorderSide(color: purple.withValues(alpha: 0.12)),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
@@ -238,10 +238,10 @@ class _SendMessageScreenState extends State<SendMessageScreen> {
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 13),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.96),
+        color: Colors.white.withValues(alpha: 0.96),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.14),
+            color: Colors.black.withValues(alpha: 0.14),
             blurRadius: 18,
             offset: const Offset(0, 5),
           ),
@@ -263,7 +263,7 @@ class _SendMessageScreenState extends State<SendMessageScreen> {
                     decoration: BoxDecoration(
                       color: const Color(0xFFF4ECFA),
                       borderRadius: BorderRadius.circular(13),
-                      border: Border.all(color: purple.withOpacity(0.08)),
+                      border: Border.all(color: purple.withValues(alpha: 0.08)),
                     ),
                     child: const Icon(
                       Icons.arrow_back_rounded,
@@ -284,7 +284,7 @@ class _SendMessageScreenState extends State<SendMessageScreen> {
                   borderRadius: BorderRadius.circular(13),
                   boxShadow: [
                     BoxShadow(
-                      color: purple.withOpacity(0.25),
+                      color: purple.withValues(alpha: 0.25),
                       blurRadius: 10,
                       offset: const Offset(0, 4),
                     ),
@@ -339,7 +339,7 @@ class _SendMessageScreenState extends State<SendMessageScreen> {
         borderRadius: BorderRadius.circular(28),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.14),
+            color: Colors.black.withValues(alpha: 0.14),
             blurRadius: 28,
             offset: const Offset(0, 10),
           ),
@@ -380,7 +380,7 @@ class _SendMessageScreenState extends State<SendMessageScreen> {
 
             // Category dropdown
             DropdownButtonFormField<String>(
-              value: selectedCategory,
+              initialValue: selectedCategory,
               items: categories.map((cat) {
                 return DropdownMenuItem(
                   value: cat,
@@ -425,8 +425,8 @@ class _SendMessageScreenState extends State<SendMessageScreen> {
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(
                   color: isImportant
-                      ? gold.withOpacity(0.8)
-                      : purple.withOpacity(0.12),
+                      ? gold.withValues(alpha: 0.8)
+                      : purple.withValues(alpha: 0.12),
                   width: 1.5,
                 ),
               ),
@@ -452,7 +452,7 @@ class _SendMessageScreenState extends State<SendMessageScreen> {
                   height: 38,
                   decoration: BoxDecoration(
                     color: isImportant
-                        ? gold.withOpacity(0.2)
+                        ? gold.withValues(alpha: 0.2)
                         : Colors.grey.shade200,
                     shape: BoxShape.circle,
                   ),
@@ -480,9 +480,9 @@ class _SendMessageScreenState extends State<SendMessageScreen> {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: purple,
                   foregroundColor: Colors.white,
-                  disabledBackgroundColor: purple.withOpacity(0.6),
+                  disabledBackgroundColor: purple.withValues(alpha: 0.6),
                   elevation: 4,
-                  shadowColor: purple.withOpacity(0.4),
+                  shadowColor: purple.withValues(alpha: 0.4),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(16),
                   ),

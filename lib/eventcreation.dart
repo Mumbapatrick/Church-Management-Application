@@ -463,7 +463,7 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
       labelText: label,
       hintText: hint,
       labelStyle: TextStyle(
-        color: sacredGoldDark.withOpacity(0.85),
+        color: sacredGoldDark.withValues(alpha: 0.85),
         fontSize: 13,
         fontWeight: FontWeight.w600,
       ),
@@ -477,7 +477,7 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
         size: 20,
       ),
       filled: true,
-      fillColor: Colors.white.withOpacity(0.8),
+      fillColor: Colors.white.withValues(alpha: 0.8),
       contentPadding: const EdgeInsets.symmetric(
         horizontal: 16,
         vertical: 15,
@@ -485,13 +485,13 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(14),
         borderSide: BorderSide(
-          color: sacredGold.withOpacity(0.3),
+          color: sacredGold.withValues(alpha: 0.3),
         ),
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(14),
         borderSide: BorderSide(
-          color: sacredGold.withOpacity(0.3),
+          color: sacredGold.withValues(alpha: 0.3),
         ),
       ),
       focusedBorder: OutlineInputBorder(
@@ -534,7 +534,7 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
             height: 42,
             width: 42,
             decoration: BoxDecoration(
-              color: primaryPurple.withOpacity(0.10),
+              color: primaryPurple.withValues(alpha: 0.10),
               borderRadius: BorderRadius.circular(12),
             ),
             child: Icon(
@@ -708,12 +708,12 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                         ),
                         borderRadius: BorderRadius.circular(24),
                         border: Border.all(
-                          color: sacredGold.withOpacity(0.4),
+                          color: sacredGold.withValues(alpha: 0.4),
                           width: 1.5,
                         ),
                         boxShadow: [
                           BoxShadow(
-                            color: sacredGold.withOpacity(0.15),
+                            color: sacredGold.withValues(alpha: 0.15),
                             blurRadius: 20,
                             offset: const Offset(0, 8),
                           ),
@@ -740,7 +740,7 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                                   'the schedule to church members.',
                               style: TextStyle(
                                 color: const Color(0xFF311242)
-                                    .withOpacity(0.75),
+                                    .withValues(alpha: 0.75),
                                 fontSize: 13,
                                 height: 1.5,
                               ),
@@ -938,7 +938,7 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                             ),
 
                             DropdownButtonFormField<String>(
-                              value: category,
+                              initialValue: category,
                               isExpanded: true,
                               dropdownColor: cardBgStart,
                               decoration: _buildInputDecoration(
@@ -1042,7 +1042,7 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                                       Colors.grey.shade400,
                                       elevation: 4,
                                       shadowColor:
-                                      primaryPurple.withOpacity(0.4),
+                                      primaryPurple.withValues(alpha: 0.4),
                                       shape: RoundedRectangleBorder(
                                         borderRadius:
                                         BorderRadius.circular(14),
@@ -1062,7 +1062,7 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                                       foregroundColor:
                                       const Color(0xFF4C1D95),
                                       side: BorderSide(
-                                        color: primaryPurple.withOpacity(0.4),
+                                        color: primaryPurple.withValues(alpha: 0.4),
                                       ),
                                       shape: RoundedRectangleBorder(
                                         borderRadius:

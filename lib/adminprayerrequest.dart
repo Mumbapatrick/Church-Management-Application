@@ -1,4 +1,3 @@
-import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -218,7 +217,7 @@ class _AdminPrayerRequestsState extends State<AdminPrayerRequests> {
       context: context,
       barrierDismissible: true,
       barrierLabel: 'Prayer Details',
-      barrierColor: Colors.black.withOpacity(0.5),
+      barrierColor: Colors.black.withValues(alpha: 0.5),
       transitionDuration: const Duration(milliseconds: 300),
       pageBuilder: (context, anim1, anim2) {
         return const SizedBox.shrink();
@@ -398,9 +397,9 @@ class _AdminPrayerRequestsState extends State<AdminPrayerRequests> {
               width: 44,
               height: 44,
               decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.15),
+                color: Colors.white.withValues(alpha: 0.15),
                 borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: Colors.white.withOpacity(0.3)),
+                border: Border.all(color: Colors.white.withValues(alpha: 0.3)),
               ),
               child: const Icon(Icons.arrow_back_ios_new_rounded,
                   color: Colors.white, size: 18),
@@ -422,7 +421,7 @@ class _AdminPrayerRequestsState extends State<AdminPrayerRequests> {
                 Text(
                   'Manage and moderate intercession requests',
                   style: GoogleFonts.plusJakartaSans(
-                    color: Colors.white.withOpacity(0.8),
+                    color: Colors.white.withValues(alpha: 0.8),
                     fontSize: 12,
                   ),
                 ),
@@ -449,8 +448,8 @@ class _AdminPrayerRequestsState extends State<AdminPrayerRequests> {
         boxShadow: [
           BoxShadow(
             color: _isSearchFocused
-                ? purplePrimary.withOpacity(0.2)
-                : Colors.black.withOpacity(0.05),
+                ? purplePrimary.withValues(alpha: 0.2)
+                : Colors.black.withValues(alpha: 0.05),
             blurRadius: _isSearchFocused ? 16 : 8,
             offset: const Offset(0, 4),
           ),
@@ -571,7 +570,7 @@ class _AdminPrayerRequestsState extends State<AdminPrayerRequests> {
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.04),
+            color: Colors.black.withValues(alpha: 0.04),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -604,7 +603,7 @@ class _AdminPrayerRequestsState extends State<AdminPrayerRequests> {
                   padding:
                   const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                   decoration: BoxDecoration(
-                    color: purpleAccent.withOpacity(0.4),
+                    color: purpleAccent.withValues(alpha: 0.4),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Row(
@@ -656,7 +655,7 @@ class _AdminPrayerRequestsState extends State<AdminPrayerRequests> {
               ),
               ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: purplePrimary.withOpacity(0.1),
+                  backgroundColor: purplePrimary.withValues(alpha: 0.1),
                   elevation: 0,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(10),

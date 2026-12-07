@@ -278,7 +278,7 @@ class _PrayerRequestsState extends State<PrayerRequests>
               height: 300,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: purple.withOpacity(0.08),
+                color: purple.withValues(alpha: 0.08),
               ),
             ),
           ),
@@ -295,7 +295,7 @@ class _PrayerRequestsState extends State<PrayerRequests>
               height: 230,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: gold.withOpacity(0.10),
+                color: gold.withValues(alpha: 0.10),
               ),
             ),
           ),
@@ -312,7 +312,7 @@ class _PrayerRequestsState extends State<PrayerRequests>
               height: 280,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: purpleLight.withOpacity(0.055),
+                color: purpleLight.withValues(alpha: 0.055),
               ),
             ),
           ),
@@ -329,7 +329,7 @@ class _PrayerRequestsState extends State<PrayerRequests>
               height: 260,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: gold.withOpacity(0.06),
+                color: gold.withValues(alpha: 0.06),
               ),
             ),
           ),
@@ -346,7 +346,7 @@ class _PrayerRequestsState extends State<PrayerRequests>
               height: 250,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: purple.withOpacity(0.045),
+                color: purple.withValues(alpha: 0.045),
               ),
             ),
           ),
@@ -361,9 +361,9 @@ class _PrayerRequestsState extends State<PrayerRequests>
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     colors: [
-                      Colors.white.withOpacity(0.18),
+                      Colors.white.withValues(alpha: 0.18),
                       Colors.transparent,
-                      Colors.white.withOpacity(0.10),
+                      Colors.white.withValues(alpha: 0.10),
                     ],
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
@@ -400,7 +400,7 @@ class _PrayerRequestsState extends State<PrayerRequests>
         ),
         boxShadow: [
           BoxShadow(
-            color: purple.withOpacity(0.25),
+            color: purple.withValues(alpha: 0.25),
             blurRadius: 18,
             offset: const Offset(0, 6),
           ),
@@ -428,12 +428,12 @@ class _PrayerRequestsState extends State<PrayerRequests>
                     height: 44,
                     decoration: BoxDecoration(
                       color:
-                      Colors.white.withOpacity(0.14),
+                      Colors.white.withValues(alpha: 0.14),
                       borderRadius:
                       BorderRadius.circular(13),
                       border: Border.all(
                         color:
-                        Colors.white.withOpacity(0.20),
+                        Colors.white.withValues(alpha: 0.20),
                       ),
                     ),
                     child: const Icon(
@@ -509,7 +509,7 @@ class _PrayerRequestsState extends State<PrayerRequests>
 
   Widget _buildTabs() {
     return Container(
-      color: Colors.white.withOpacity(0.96),
+      color: Colors.white.withValues(alpha: 0.96),
       child: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(
@@ -586,20 +586,20 @@ class _PrayerRequestsState extends State<PrayerRequests>
     return Container(
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.97),
+        color: Colors.white.withValues(alpha: 0.97),
         borderRadius:
         BorderRadius.circular(26),
 
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.08),
+            color: Colors.black.withValues(alpha: 0.08),
             blurRadius: 25,
             offset: const Offset(0, 10),
           ),
         ],
 
         border: Border.all(
-          color: purple.withOpacity(0.07),
+          color: purple.withValues(alpha: 0.07),
         ),
       ),
       child: Column(
@@ -802,7 +802,7 @@ class _PrayerRequestsState extends State<PrayerRequests>
                 foregroundColor:
                 Colors.white,
                 disabledBackgroundColor:
-                purple.withOpacity(0.5),
+                purple.withValues(alpha: 0.5),
                 shape:
                 RoundedRectangleBorder(
                   borderRadius:
@@ -911,7 +911,7 @@ class _PrayerRequestsState extends State<PrayerRequests>
           borderSide:
           BorderSide(
             color:
-            purple.withOpacity(0.08),
+            purple.withValues(alpha: 0.08),
           ),
         ),
 
@@ -984,8 +984,8 @@ class _PrayerRequestsState extends State<PrayerRequests>
                 border: Border.all(
                   color: selected
                       ? purple
-                      : purple.withOpacity(
-                    0.08,
+                      : purple.withValues(
+                    alpha: 0.08,
                   ),
                 ),
               ),
@@ -1060,8 +1060,8 @@ class _PrayerRequestsState extends State<PrayerRequests>
         decoration:
         BoxDecoration(
           color: value
-              ? activeColor.withOpacity(
-            0.07,
+              ? activeColor.withValues(
+            alpha: 0.07,
           )
               : const Color(0xFFF9F9FB),
 
@@ -1070,8 +1070,8 @@ class _PrayerRequestsState extends State<PrayerRequests>
 
           border: Border.all(
             color: value
-                ? activeColor.withOpacity(
-              0.25,
+                ? activeColor.withValues(
+              alpha: 0.25,
             )
                 : const Color(
               0xFFEAEAEA,
@@ -1088,8 +1088,8 @@ class _PrayerRequestsState extends State<PrayerRequests>
               decoration:
               BoxDecoration(
                 color:
-                activeColor.withOpacity(
-                  0.10,
+                activeColor.withValues(
+                  alpha: 0.10,
                 ),
 
                 borderRadius:
@@ -1142,7 +1142,7 @@ class _PrayerRequestsState extends State<PrayerRequests>
             Switch(
               value: value,
               onChanged: onChanged,
-              activeColor:
+              activeThumbColor:
               activeColor,
             ),
           ],
@@ -1312,13 +1312,13 @@ class _PrayerRequestsState extends State<PrayerRequests>
 
         border: Border.all(
           color: colors.first
-              .withOpacity(0.08),
+              .withValues(alpha: 0.08),
         ),
 
         boxShadow: [
           BoxShadow(
             color: Colors.black
-                .withOpacity(0.08),
+                .withValues(alpha: 0.08),
             blurRadius: 22,
             offset:
             const Offset(0, 9),
@@ -1371,8 +1371,8 @@ class _PrayerRequestsState extends State<PrayerRequests>
                     decoration:
                     BoxDecoration(
                       color: Colors.white
-                          .withOpacity(
-                        0.09,
+                          .withValues(
+                        alpha: 0.09,
                       ),
                       shape:
                       BoxShape.circle,
@@ -1395,8 +1395,8 @@ class _PrayerRequestsState extends State<PrayerRequests>
                     decoration:
                     BoxDecoration(
                       color: Colors.white
-                          .withOpacity(
-                        0.07,
+                          .withValues(
+                        alpha: 0.07,
                       ),
                       shape:
                       BoxShape.circle,
@@ -1427,8 +1427,8 @@ class _PrayerRequestsState extends State<PrayerRequests>
                         decoration:
                         BoxDecoration(
                           color: Colors.white
-                              .withOpacity(
-                            0.95,
+                              .withValues(
+                            alpha: 0.95,
                           ),
 
                           borderRadius:
@@ -1483,8 +1483,8 @@ class _PrayerRequestsState extends State<PrayerRequests>
                                     BoxDecoration(
                                       color: Colors
                                           .white
-                                          .withOpacity(
-                                        0.18,
+                                          .withValues(
+                                        alpha: 0.18,
                                       ),
                                       borderRadius:
                                       BorderRadius
@@ -1540,8 +1540,8 @@ class _PrayerRequestsState extends State<PrayerRequests>
                                     BoxDecoration(
                                       color: Colors
                                           .red
-                                          .withOpacity(
-                                        0.9,
+                                          .withValues(
+                                        alpha: 0.9,
                                       ),
                                       borderRadius:
                                       BorderRadius
@@ -1657,8 +1657,8 @@ class _PrayerRequestsState extends State<PrayerRequests>
 
                         backgroundColor:
                         colors.first
-                            .withOpacity(
-                          0.10,
+                            .withValues(
+                          alpha: 0.10,
                         ),
 
                         child: Icon(
@@ -1747,8 +1747,8 @@ class _PrayerRequestsState extends State<PrayerRequests>
                       Border.all(
                         color: colors
                             .first
-                            .withOpacity(
-                          0.06,
+                            .withValues(
+                          alpha: 0.06,
                         ),
                       ),
                     ),
@@ -1854,8 +1854,8 @@ class _PrayerRequestsState extends State<PrayerRequests>
                           BorderSide(
                             color: colors
                                 .first
-                                .withOpacity(
-                              0.3,
+                                .withValues(
+                              alpha: 0.3,
                             ),
                           ),
 
@@ -2010,8 +2010,8 @@ class _PrayerRequestsState extends State<PrayerRequests>
 
       decoration:
       BoxDecoration(
-        color: color.withOpacity(
-          0.09,
+        color: color.withValues(
+          alpha: 0.09,
         ),
 
         borderRadius:
@@ -2244,8 +2244,8 @@ class _PrayerRequestsState extends State<PrayerRequests>
                 decoration:
                 BoxDecoration(
                   color: Colors.white
-                      .withOpacity(
-                    0.18,
+                      .withValues(
+                    alpha: 0.18,
                   ),
                   shape:
                   BoxShape.circle,
@@ -2340,8 +2340,8 @@ class _PrayerRequestsState extends State<PrayerRequests>
         decoration:
         BoxDecoration(
           color:
-          Colors.white.withOpacity(
-            0.96,
+          Colors.white.withValues(
+            alpha: 0.96,
           ),
 
           borderRadius:
@@ -2352,8 +2352,8 @@ class _PrayerRequestsState extends State<PrayerRequests>
           boxShadow: [
             BoxShadow(
               color: Colors.black
-                  .withOpacity(
-                0.07,
+                  .withValues(
+                alpha: 0.07,
               ),
 
               blurRadius: 22,
@@ -2376,8 +2376,8 @@ class _PrayerRequestsState extends State<PrayerRequests>
               decoration:
               BoxDecoration(
                 color: purple
-                    .withOpacity(
-                  0.08,
+                    .withValues(
+                  alpha: 0.08,
                 ),
                 shape:
                 BoxShape.circle,
@@ -2445,8 +2445,8 @@ class _PrayerRequestsState extends State<PrayerRequests>
         decoration:
         BoxDecoration(
           color:
-          Colors.white.withOpacity(
-            0.96,
+          Colors.white.withValues(
+            alpha: 0.96,
           ),
 
           borderRadius:
@@ -2457,8 +2457,8 @@ class _PrayerRequestsState extends State<PrayerRequests>
           boxShadow: [
             BoxShadow(
               color: Colors.black
-                  .withOpacity(
-                0.06,
+                  .withValues(
+                alpha: 0.06,
               ),
               blurRadius: 20,
               offset:

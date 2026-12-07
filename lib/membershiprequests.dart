@@ -11,8 +11,7 @@ const Color textGrey = Color(0xFF64748B);
 class MembershipRequestScreen extends StatefulWidget {
   final VoidCallback onBack;
 
-  const MembershipRequestScreen({Key? key, required this.onBack})
-      : super(key: key);
+  const MembershipRequestScreen({super.key, required this.onBack});
 
   @override
   State<MembershipRequestScreen> createState() =>
@@ -33,7 +32,7 @@ class _MembershipRequestScreenState extends State<MembershipRequestScreen> {
   String? _maritalStatus;
   bool _isLoading = false;
 
-  final List<String> _genders = ['Male', 'Female', 'Other'];
+  final List<String> _genders = ['Male', 'Female'];
   final List<String> _maritalStatuses = [
     'Single',
     'Married',
@@ -185,7 +184,7 @@ class _MembershipRequestScreenState extends State<MembershipRequestScreen> {
                         borderRadius: BorderRadius.circular(28),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.black.withOpacity(0.12),
+                            color: Colors.black.withValues(alpha: 0.12),
                             blurRadius: 20,
                             offset: const Offset(0, 8),
                           ),
@@ -371,7 +370,7 @@ class _MembershipRequestScreenState extends State<MembershipRequestScreen> {
               width: 44,
               height: 44,
               decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.2),
+                color: Colors.white.withValues(alpha: 0.2),
                 shape: BoxShape.circle,
               ),
               child: const Icon(
@@ -412,7 +411,7 @@ class _MembershipRequestScreenState extends State<MembershipRequestScreen> {
                   "Join our church family and stay connected",
                   style: TextStyle(
                     fontSize: 11,
-                    color: Colors.white.withOpacity(0.85),
+                    color: Colors.white.withValues(alpha: 0.85),
                   ),
                 ),
               ],
@@ -514,7 +513,7 @@ class _MembershipRequestScreenState extends State<MembershipRequestScreen> {
         hintText: hintText,
         hintStyle: TextStyle(
           fontSize: 13,
-          color: textGrey.withOpacity(0.6),
+          color: textGrey.withValues(alpha: 0.6),
         ),
         prefixIcon: Icon(icon, color: purplePrimary, size: 20),
         filled: true,
@@ -527,7 +526,7 @@ class _MembershipRequestScreenState extends State<MembershipRequestScreen> {
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
-          borderSide: BorderSide(color: Colors.grey.withOpacity(0.15)),
+          borderSide: BorderSide(color: Colors.grey.withValues(alpha: 0.15)),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
@@ -546,7 +545,7 @@ class _MembershipRequestScreenState extends State<MembershipRequestScreen> {
     String? Function(String?)? validator,
   }) {
     return DropdownButtonFormField<String>(
-      value: value,
+      initialValue: value,
       onChanged: onChanged,
       validator: validator,
       dropdownColor: Colors.white,
@@ -565,7 +564,7 @@ class _MembershipRequestScreenState extends State<MembershipRequestScreen> {
         hintText: hintText,
         hintStyle: TextStyle(
           fontSize: 13,
-          color: textGrey.withOpacity(0.6),
+          color: textGrey.withValues(alpha: 0.6),
         ),
         prefixIcon: Icon(icon, color: purplePrimary, size: 20),
         filled: true,
@@ -578,7 +577,7 @@ class _MembershipRequestScreenState extends State<MembershipRequestScreen> {
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
-          borderSide: BorderSide(color: Colors.grey.withOpacity(0.15)),
+          borderSide: BorderSide(color: Colors.grey.withValues(alpha: 0.15)),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),

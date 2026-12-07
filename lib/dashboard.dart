@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+
 import 'widgets/animation.dart';
 import 'model/user.dart';
+
 import 'membershiprequests.dart';
 import 'donation.dart';
 import 'events.dart';
@@ -10,6 +12,7 @@ import 'prayer_request.dart';
 import 'meetingscheduler.dart';
 import 'authscreen.dart';
 import 'admindashboard.dart';
+import 'profile_screen.dart';
 
 // ============================================================
 // APP COLORS
@@ -35,11 +38,15 @@ class Dashboard extends StatelessWidget {
   final VoidCallback? onLogout;
 
   const Dashboard({
-    Key? key,
+    super.key,
     required this.user,
     this.onNavigate,
     this.onLogout,
-  }) : super(key: key);
+  });
+
+  // ============================================================
+  // MENU ITEMS
+  // ============================================================
 
   List<Map<String, dynamic>> _menuItems() {
     final items = <Map<String, dynamic>>[
@@ -111,7 +118,8 @@ class Dashboard extends StatelessWidget {
       },
     ];
 
-    if (user.role == "admin") {
+    // Only administrators see the Admin Dashboard.
+    if (user.role.toLowerCase() == "admin") {
       items.add({
         "title": "Admin Dashboard",
         "icon": Icons.insights_rounded,
@@ -127,6 +135,10 @@ class Dashboard extends StatelessWidget {
 
     return items;
   }
+
+  // ============================================================
+  // BUILD
+  // ============================================================
 
   @override
   Widget build(BuildContext context) {
@@ -164,9 +176,16 @@ class Dashboard extends StatelessWidget {
                     physics: const BouncingScrollPhysics(),
                     child: Center(
                       child: ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 1250),
+                        constraints: const BoxConstraints(
+                          maxWidth: 1250,
+                        ),
                         child: Padding(
-                          padding: const EdgeInsets.fromLTRB(16, 24, 16, 10),
+                          padding: const EdgeInsets.fromLTRB(
+                            16,
+                            24,
+                            16,
+                            10,
+                          ),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.center,
                             children: [
@@ -190,14 +209,18 @@ class Dashboard extends StatelessWidget {
     );
   }
 
+  // ============================================================
+  // MENU GRID
+  // ============================================================
+
   Widget _buildMenuGrid(
       BuildContext context,
       List<Map<String, dynamic>> menuItems,
       ) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        bool isDesktop = constraints.maxWidth >= 900;
-        int columns = isDesktop ? 3 : 2;
+        final bool isDesktop = constraints.maxWidth >= 900;
+        final int columns = isDesktop ? 3 : 2;
 
         return GridView.builder(
           shrinkWrap: true,
@@ -211,9 +234,13 @@ class Dashboard extends StatelessWidget {
           ),
           itemBuilder: (context, index) {
             final item = menuItems[index];
+
             return ReusableEventCard(
               index: index,
-              onTap: () => _navigate(context, item["screen"] as String),
+              onTap: () => _navigate(
+                context,
+                item["screen"] as String,
+              ),
               child: _MenuCard(item: item),
             );
           },
@@ -222,6 +249,10 @@ class Dashboard extends StatelessWidget {
     );
   }
 
+  // ============================================================
+  // HEADER
+  // ============================================================
+
   Widget _buildHeader(BuildContext context) {
     final firstName = user.name.trim().isNotEmpty
         ? user.name.trim().split(" ").first
@@ -229,12 +260,15 @@ class Dashboard extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 13),
+      padding: const EdgeInsets.symmetric(
+        horizontal: 20,
+        vertical: 13,
+      ),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.96),
+        color: Colors.white.withValues(alpha: 0.96),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.14),
+            color: Colors.black.withValues(alpha: 0.14),
             blurRadius: 18,
             offset: const Offset(0, 5),
           ),
@@ -255,7 +289,7 @@ class Dashboard extends StatelessWidget {
                   borderRadius: BorderRadius.circular(13),
                   boxShadow: [
                     BoxShadow(
-                      color: purple.withOpacity(0.25),
+                      color: purple.withValues(alpha: 0.25),
                       blurRadius: 10,
                       offset: const Offset(0, 4),
                     ),
@@ -268,7 +302,8 @@ class Dashboard extends StatelessWidget {
                       ? Image.network(
                     user.profilePhoto!,
                     fit: BoxFit.cover,
-                    errorBuilder: (_, __, ___) => _initials(firstName),
+                    errorBuilder: (_, __, ___) =>
+                        _initials(firstName),
                   )
                       : _initials(firstName),
                 ),
@@ -300,12 +335,17 @@ class Dashboard extends StatelessWidget {
                   ],
                 ),
               ),
+
+              // PROFILE BUTTON
               _HeaderButton(
                 icon: Icons.settings_rounded,
-                tooltip: "Profile",
+                tooltip: "My Profile",
                 onTap: () => _navigate(context, "profile"),
               ),
+
               const SizedBox(width: 8),
+
+              // LOGOUT BUTTON
               _HeaderButton(
                 icon: Icons.logout_rounded,
                 tooltip: "Logout",
@@ -320,7 +360,9 @@ class Dashboard extends StatelessWidget {
   }
 
   Widget _initials(String name) {
-    return Center(
+    return Container(
+      color: purpleLight,
+      alignment: Alignment.center,
       child: Text(
         name.isNotEmpty ? name.substring(0, 1).toUpperCase() : "U",
         style: GoogleFonts.plusJakartaSans(
@@ -332,7 +374,69 @@ class Dashboard extends StatelessWidget {
     );
   }
 
+  // ============================================================
+  // ADMIN DASHBOARD TRANSITION
+  // ============================================================
+
+  Route<T> _adminDashboardRoute<T>(Widget page) {
+    return PageRouteBuilder<T>(
+      opaque: true,
+      maintainState: true,
+      pageBuilder: (
+          context,
+          animation,
+          secondaryAnimation,
+          ) {
+        return page;
+      },
+      transitionDuration: const Duration(milliseconds: 850),
+      reverseTransitionDuration: const Duration(milliseconds: 650),
+      transitionsBuilder: (
+          context,
+          animation,
+          secondaryAnimation,
+          child,
+          ) {
+        final curvedAnimation = CurvedAnimation(
+          parent: animation,
+          curve: Curves.easeInOutCubicEmphasized,
+          reverseCurve: Curves.easeInOutCubic,
+        );
+
+        final slideAnimation = Tween<Offset>(
+          begin: const Offset(0.15, 0),
+          end: Offset.zero,
+        ).animate(curvedAnimation);
+
+        final scaleAnimation = Tween<double>(
+          begin: 0.97,
+          end: 1.0,
+        ).animate(curvedAnimation);
+
+        return FadeTransition(
+          opacity: curvedAnimation,
+          child: SlideTransition(
+            position: slideAnimation,
+            child: ScaleTransition(
+              scale: scaleAnimation,
+              child: child,
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  // ============================================================
+  // NAVIGATION
+  // ============================================================
+
   void _navigate(BuildContext context, String screen) {
+    if (onNavigate != null) {
+      onNavigate!(screen);
+      return;
+    }
+
     Widget? targetPage;
 
     switch (screen) {
@@ -341,109 +445,126 @@ class Dashboard extends StatelessWidget {
           onBack: () => Navigator.pop(context),
         );
         break;
+
       case "events":
         targetPage = EventsPage(
           onBack: () => Navigator.pop(context),
         );
         break;
+
       case "donations":
         targetPage = DonationsScreen(
           user: user,
           onBack: () => Navigator.pop(context),
         );
         break;
+
       case "messages":
         targetPage = MessagesScreen(
           onBack: () => Navigator.pop(context),
         );
         break;
+
       case "prayer_requests":
         targetPage = PrayerRequests(
           onBack: () => Navigator.pop(context),
         );
         break;
+
       case "meeting_scheduler":
         targetPage = MeetingScheduler(
           onBack: () => Navigator.pop(context),
         );
         break;
+
       case "admin":
+        if (user.role.toLowerCase() != "admin") {
+          _showNavigationMessage(
+            context,
+            "You are not authorized to access the Admin Dashboard.",
+          );
+          return;
+        }
+
         targetPage = AdminDashboard(
           onBack: () => Navigator.pop(context),
         );
         break;
+
+    // ========================================================
+    // PROFILE SCREEN
+    // ========================================================
+
       case "profile":
-        targetPage = Scaffold(
-          backgroundColor: backgroundWhite,
-          appBar: AppBar(
-            elevation: 0,
-            backgroundColor: Colors.white,
-            foregroundColor: textDark,
-            title: Text(
-              "Profile",
-              style: GoogleFonts.plusJakartaSans(
-                fontWeight: FontWeight.w800,
-              ),
-            ),
-          ),
-          body: Center(
-            child: Container(
-              margin: const EdgeInsets.all(25),
-              padding: const EdgeInsets.all(30),
-              decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.96),
-                borderRadius: BorderRadius.circular(24),
-              ),
-              child: Text(
-                "Profile Screen",
-                style: GoogleFonts.plusJakartaSans(
-                  color: textDark,
-                  fontSize: 18,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-            ),
-          ),
+        targetPage = ProfileScreen(
+          user: user,
+          onBack: () => Navigator.pop(context),
         );
         break;
+
       default:
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            behavior: SnackBarBehavior.floating,
-            backgroundColor: purpleDark,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
-            ),
-            content: Text(
-              "Screen not found",
-              style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w600),
-            ),
-          ),
+        _showNavigationMessage(
+          context,
+          "Screen not found.",
         );
         return;
     }
 
-    if (targetPage != null) {
-      Navigator.push(context, SmoothPageRoute(page: targetPage));
+    if (screen == "admin") {
+      Navigator.of(context).push(
+        _adminDashboardRoute(targetPage),
+      );
+    } else {
+      Navigator.of(context).push(
+        SmoothPageRoute(page: targetPage),
+      );
     }
   }
+
+  void _showNavigationMessage(
+      BuildContext context,
+      String message,
+      ) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        behavior: SnackBarBehavior.floating,
+        backgroundColor: purpleDark,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+        ),
+        content: Text(
+          message,
+          style: GoogleFonts.plusJakartaSans(
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+      ),
+    );
+  }
+
+  // ============================================================
+  // LOGOUT
+  // ============================================================
 
   void _logout(BuildContext context) {
     if (onLogout != null) {
       onLogout!();
       return;
     }
+
     Navigator.pushReplacement(
       context,
       SmoothPageRoute(
-        page: AuthScreen(onLogin: (User user) {}),
+        page: AuthScreen(
+          onLogin: (User user) {},
+        ),
       ),
     );
   }
 }
 
 // ============================================================
-// CENTERED DASHBOARD TITLE
+// DASHBOARD TITLE
 // ============================================================
 
 class _DashboardTitle extends StatelessWidget {
@@ -486,7 +607,7 @@ class _DashboardTitle extends StatelessWidget {
           textAlign: TextAlign.center,
           style: GoogleFonts.plusJakartaSans(
             fontSize: 13,
-            color: Colors.white.withOpacity(0.92),
+            color: Colors.white.withValues(alpha: 0.92),
             fontWeight: FontWeight.w500,
           ),
         ),
@@ -496,17 +617,20 @@ class _DashboardTitle extends StatelessWidget {
 }
 
 // ============================================================
-// CENTER-ALIGNED MENU CARD
+// MENU CARD
 // ============================================================
 
 class _MenuCard extends StatelessWidget {
   final Map<String, dynamic> item;
 
-  const _MenuCard({required this.item});
+  const _MenuCard({
+    required this.item,
+  });
 
   @override
   Widget build(BuildContext context) {
-    final LinearGradient gradient = item["gradient"] as LinearGradient;
+    final LinearGradient gradient =
+    item["gradient"] as LinearGradient;
 
     return Container(
       decoration: BoxDecoration(
@@ -514,41 +638,37 @@ class _MenuCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(28),
         boxShadow: [
           BoxShadow(
-            color: gradient.colors.first.withOpacity(0.35),
+            color: gradient.colors.first.withValues(alpha: 0.35),
             blurRadius: 12,
             offset: const Offset(0, 6),
           ),
         ],
       ),
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+        padding: const EdgeInsets.symmetric(
+          horizontal: 16,
+          vertical: 20,
+        ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            // Center Icon Container
-            Align(
-              alignment: Alignment.center,
-              child: Container(
-                width: 58,
-                height: 58,
-                decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.22),
-                  shape: BoxShape.circle,
-                ),
-                child: Center(
-                  child: Icon(
-                    item["icon"] as IconData,
-                    color: Colors.white,
-                    size: 28,
-                  ),
+            Container(
+              width: 58,
+              height: 58,
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.22),
+                shape: BoxShape.circle,
+              ),
+              child: Center(
+                child: Icon(
+                  item["icon"] as IconData,
+                  color: Colors.white,
+                  size: 28,
                 ),
               ),
             ),
-
             const SizedBox(height: 14),
-
-            // Text Section
             Column(
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.center,
@@ -572,32 +692,26 @@ class _MenuCard extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: GoogleFonts.plusJakartaSans(
                     fontSize: 11,
-                    color: Colors.white.withOpacity(0.85),
+                    color: Colors.white.withValues(alpha: 0.85),
                     height: 1.2,
                     fontWeight: FontWeight.w400,
                   ),
                 ),
               ],
             ),
-
             const SizedBox(height: 14),
-
-            // Center Bottom Arrow Button
-            Align(
-              alignment: Alignment.center,
-              child: Container(
-                width: 32,
-                height: 32,
-                decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.22),
-                  shape: BoxShape.circle,
-                ),
-                child: const Center(
-                  child: Icon(
-                    Icons.arrow_forward_rounded,
-                    color: Colors.white,
-                    size: 18,
-                  ),
+            Container(
+              width: 32,
+              height: 32,
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.22),
+                shape: BoxShape.circle,
+              ),
+              child: const Center(
+                child: Icon(
+                  Icons.arrow_forward_rounded,
+                  color: Colors.white,
+                  size: 18,
                 ),
               ),
             ),
@@ -641,12 +755,18 @@ class _HeaderButton extends StatelessWidget {
             height: 43,
             decoration: BoxDecoration(
               color: isDanger
-                  ? Colors.red.withOpacity(0.08)
+                  ? Colors.red.withValues(alpha: 0.08)
                   : const Color(0xFFF4ECFA),
               borderRadius: BorderRadius.circular(13),
-              border: Border.all(color: color.withOpacity(0.08)),
+              border: Border.all(
+                color: color.withValues(alpha: 0.08),
+              ),
             ),
-            child: Icon(icon, color: color, size: 21),
+            child: Icon(
+              icon,
+              color: color,
+              size: 21,
+            ),
           ),
         ),
       ),
@@ -665,14 +785,17 @@ class _DashboardFooter extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: Padding(
-        padding: const EdgeInsets.only(top: 4, bottom: 20),
+        padding: const EdgeInsets.only(
+          top: 4,
+          bottom: 20,
+        ),
         child: Column(
           children: [
             Container(
               width: 40,
               height: 3,
               decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.6),
+                color: Colors.white.withValues(alpha: 0.6),
                 borderRadius: BorderRadius.circular(10),
               ),
             ),
@@ -683,7 +806,7 @@ class _DashboardFooter extends StatelessWidget {
                   TextSpan(
                     text: "Developed by ",
                     style: GoogleFonts.plusJakartaSans(
-                      color: Colors.white.withOpacity(0.8),
+                      color: Colors.white.withValues(alpha: 0.8),
                       fontSize: 11,
                       fontWeight: FontWeight.w500,
                     ),

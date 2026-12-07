@@ -1,5 +1,3 @@
-import 'dart:io';
-import 'package:flutter/services.dart' show rootBundle;
 
 class EnvConfig {
   /// Google OAuth Web Client ID

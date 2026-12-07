@@ -232,7 +232,7 @@ class _AdminMeetingScheduleState extends State<AdminMeetingSchedule>
                 width: 44,
                 height: 44,
                 decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.2),
+                  color: Colors.white.withValues(alpha: 0.2),
                   borderRadius: BorderRadius.circular(13),
                 ),
                 child: const Icon(
@@ -296,10 +296,10 @@ class _AdminMeetingScheduleState extends State<AdminMeetingSchedule>
             height: 48,
             padding: const EdgeInsets.all(4),
             decoration: BoxDecoration(
-              color: Colors.white.withOpacity(0.16),
+              color: Colors.white.withValues(alpha: 0.16),
               borderRadius: BorderRadius.circular(30),
               border: Border.all(
-                color: Colors.white.withOpacity(0.25),
+                color: Colors.white.withValues(alpha: 0.25),
               ),
             ),
             child: TabBar(
@@ -309,7 +309,7 @@ class _AdminMeetingScheduleState extends State<AdminMeetingSchedule>
                 borderRadius: BorderRadius.circular(25),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.12),
+                    color: Colors.black.withValues(alpha: 0.12),
                     blurRadius: 10,
                     offset: const Offset(0, 4),
                   ),
@@ -383,7 +383,7 @@ class _AdminMeetingScheduleState extends State<AdminMeetingSchedule>
         borderRadius: BorderRadius.circular(24),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.13),
+            color: Colors.black.withValues(alpha: 0.13),
             blurRadius: 22,
             offset: const Offset(0, 9),
           ),
@@ -398,7 +398,7 @@ class _AdminMeetingScheduleState extends State<AdminMeetingSchedule>
                 width: 44,
                 height: 44,
                 decoration: BoxDecoration(
-                  color: purple.withOpacity(0.08),
+                  color: purple.withValues(alpha: 0.08),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: const Icon(
@@ -512,7 +512,7 @@ class _AdminMeetingScheduleState extends State<AdminMeetingSchedule>
         borderRadius: BorderRadius.circular(24),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.13),
+            color: Colors.black.withValues(alpha: 0.13),
             blurRadius: 22,
             offset: const Offset(0, 9),
           ),
@@ -776,7 +776,7 @@ class _AdminMeetingScheduleState extends State<AdminMeetingSchedule>
         borderRadius: BorderRadius.circular(24),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.13),
+            color: Colors.black.withValues(alpha: 0.13),
             blurRadius: 22,
             offset: const Offset(0, 9),
           ),
@@ -809,7 +809,7 @@ class _AdminMeetingScheduleState extends State<AdminMeetingSchedule>
                     width: 100,
                     height: 100,
                     decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(0.08),
+                      color: Colors.white.withValues(alpha: 0.08),
                       shape: BoxShape.circle,
                     ),
                   ),
@@ -825,7 +825,7 @@ class _AdminMeetingScheduleState extends State<AdminMeetingSchedule>
                         width: 58,
                         height: 64,
                         decoration: BoxDecoration(
-                          color: Colors.white.withOpacity(0.96),
+                          color: Colors.white.withValues(alpha: 0.96),
                           borderRadius: BorderRadius.circular(15),
                         ),
                         child: Column(
@@ -873,7 +873,7 @@ class _AdminMeetingScheduleState extends State<AdminMeetingSchedule>
                                 vertical: 4,
                               ),
                               decoration: BoxDecoration(
-                                color: Colors.white.withOpacity(0.2),
+                                color: Colors.white.withValues(alpha: 0.2),
                                 borderRadius:
                                 BorderRadius.circular(16),
                               ),
@@ -996,10 +996,10 @@ class _AdminMeetingScheduleState extends State<AdminMeetingSchedule>
                           vertical: 9,
                         ),
                         decoration: BoxDecoration(
-                          color: headerColors.first.withOpacity(0.08),
+                          color: headerColors.first.withValues(alpha: 0.08),
                           borderRadius: BorderRadius.circular(12),
                           border: Border.all(
-                            color: headerColors.first.withOpacity(0.25),
+                            color: headerColors.first.withValues(alpha: 0.25),
                           ),
                         ),
                         child: Row(
@@ -1046,7 +1046,7 @@ class _AdminMeetingScheduleState extends State<AdminMeetingSchedule>
         margin: const EdgeInsets.all(25),
         padding: const EdgeInsets.all(30),
         decoration: BoxDecoration(
-          color: Colors.white.withOpacity(0.96),
+          color: Colors.white.withValues(alpha: 0.96),
           borderRadius: BorderRadius.circular(24),
         ),
         child: Column(
@@ -1056,7 +1056,7 @@ class _AdminMeetingScheduleState extends State<AdminMeetingSchedule>
               width: 72,
               height: 72,
               decoration: BoxDecoration(
-                color: purple.withOpacity(0.08),
+                color: purple.withValues(alpha: 0.08),
                 shape: BoxShape.circle,
               ),
               child: const Icon(
@@ -1102,7 +1102,7 @@ class _AdminMeetingScheduleState extends State<AdminMeetingSchedule>
         margin: const EdgeInsets.all(25),
         padding: const EdgeInsets.all(25),
         decoration: BoxDecoration(
-          color: Colors.white.withOpacity(0.96),
+          color: Colors.white.withValues(alpha: 0.96),
           borderRadius: BorderRadius.circular(20),
         ),
         child: Column(
@@ -1205,7 +1205,7 @@ class _InfoRow extends StatelessWidget {
           width: 32,
           height: 32,
           decoration: BoxDecoration(
-            color: color.withOpacity(0.08),
+            color: color.withValues(alpha: 0.08),
             borderRadius: BorderRadius.circular(10),
           ),
           child: Icon(
@@ -1274,7 +1274,7 @@ class _TopBarButton extends StatelessWidget {
           width: 44,
           height: 44,
           decoration: BoxDecoration(
-            color: Colors.white.withOpacity(0.2),
+            color: Colors.white.withValues(alpha: 0.2),
             borderRadius: BorderRadius.circular(13),
           ),
           child: Icon(
